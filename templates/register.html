@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <h2 style="text-align: center; margin-bottom: 1.5rem;">Регистрация</h2>
+    <form method="POST" class="form">
+        {{ form.hidden_tag() }}
+
+        <label class="{{ 'field-with-error' if form.username.errors else '' }}">
+            {{ form.username.label }}
+            {{ form.username() }}
+            {% for error in form.username.errors %}
+                <span class="error-msg">{{ error }}</span>
+            {% endfor %}
+        </label>
+
+        <label class="{{ 'field-with-error' if form.password.errors else '' }}">
+            {{ form.password.label }}
+            {{ form.password() }}
+            {% for error in form.password.errors %}
+                <span class="error-msg">{{ error }}</span>
+            {% endfor %}
+        </label>
+
+        <label class="{{ 'field-with-error' if form.fullname.errors else '' }}">
+            {{ form.fullname.label }}
+            {{ form.fullname() }}
+            {% for error in form.fullname.errors %}
+                <span class="error-msg">{{ error }}</span>
+            {% endfor %}
+        </label>
+
+        <label class="{{ 'field-with-error' if form.phone.errors else '' }}">
+            {{ form.phone.label }}
+            {{ form.phone() }}
+            {% for error in form.phone.errors %}
+                <span class="error-msg">{{ error }}</span>
+            {% endfor %}
+        </label>
+
+        {{ form.submit(class="btn") }}
+    </form>
+</div>
+{% endblock %}

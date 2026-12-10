@@ -1,0 +1,18 @@
+{% extends 'admin/model/list.html' %}
+
+{% block list_row_actions scoped %}
+    {{ super() }}
+
+    <!-- Кнопка сброса пароля -->
+    <a href="{{ url_for('.reset_password', user_id=row.id) }}" class="btn btn-xs btn-warning" title="Сбросить пароль">
+        <span class="fa fa-key"></span> Сброс пароля
+    </a>
+
+    <!-- Кнопка блокировки (только если это не сам админ) -->
+    {% if row.username != 'admin' %}
+    <a href="{{ url_for('.toggle_active', user_id=row.id) }}" class="btn btn-xs btn-{{ 'danger' if row.is_active_db else 'success' }}">
+        <span class="fa {{ 'fa-ban' if row.is_active_db else 'fa-check' }}"></span>
+        {{ 'Заблокировать' if row.is_active_db else 'Разблокировать' }}
+    </a>
+    {% endif %}
+{% endblock %}

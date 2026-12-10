@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="width: 100%;">
+    <h2>Все заявки</h2>
+
+    <form method="GET" class="filter-form" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <label>Статус
+            <select name="status">
+                <option value="">Все</option>
+                {% for value, label in statuses %}
+                <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Тип техники
+            <select name="appliance_type">
+                <option value="">Все</option>
+                {% for value, label in appliance_types %}
+                <option value="{{ value }}" {% if appliance_filter == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit" class="btn">Применить</button>
+        {% if status_filter or appliance_filter %}
+        <a href="{{ url_for('employee_requests') }}" class="btn btn-secondary">Сбросить</a>
+        {% endif %}
+    </form>
+
+    {% if requests %}
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>ФИО</th>
+                <th>Телефон</th>
+                <th>Техника</th>
+                <th>Адрес</th>
+                <th>Дата</th>
+                <th>Вес (кг)</th>
+                <th>Статус</th>
+                <th>Оценка (₽)</th>
+                <th>Действие</th>
+            </tr>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.user.username }}</td>
+                <td>{{ r.user.get_fullname() or '—' }}</td>
+                <td>{{ r.user.get_phone() or '—' }}</td>
+                <td>{{ r.appliance_type }}</td>
+                <td>{{ r.get_address() or '—' }}</td>
+                <td>{{ r.preferred_date }}</td>
+                <td>{{ r.weight_kg or '—' }}</td>
+                <td>{{ r.status }}</td>
+                <td>{{ r.estimated_price or '—' }}</td>
+                <td><a href="{{ url_for('assess_request', req_id=r.id) }}" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;">Оценить</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-message">Заявок с выбранными фильтрами не найдено.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ошибка безопасности</h2>
+<p>Запрос отклонён: {{ reason }}</p>
+<p>CSRF-токен отсутствует или истёк.</p>
+{% endblock %}

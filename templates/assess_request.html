@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Оценка заявки #{{ req.id }}</h2>
+<p><strong>Клиент:</strong> {{ req.user.username }}</p>
+<p><strong>ФИО:</strong> {{ req.user.get_fullname() or '—' }}</p>
+<p><strong>Телефон:</strong> {{ req.user.get_phone() or '—' }}</p>
+<p><strong>Техника:</strong> {{ req.appliance_type }}</p>
+<p><strong>Адрес:</strong> {{ req.get_address() }}</p>
+<p><strong>Дата:</strong> {{ req.preferred_date }}</p>
+
+<form method="POST" class="form">
+    <!-- СКРЫТЫЙ CSRF-ТОКЕН (ОБЯЗАТЕЛЬНО) -->
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+    <p class="hint">
+        Тариф для этой техники: <strong>{{ rates.get(req.appliance_type, 10) }} ₽/кг</strong>.
+        Укажите вес — цена рассчитается автоматически.
+    </p>
+
+    <label>Вес техники (кг)
+        <input type="number" step="0.1" name="weight_kg" value="{{ req.weight_kg or '' }}" placeholder="Например, 40">
+    </label>
+
+    <label>Или введите оценку вручную (руб.)
+        <input type="number" step="0.01" name="estimated_price" value="{{ req.estimated_price or '' }}">
+    </label>
+
+    <label>Статус
+        <select name="status">
+            <option value="new" {% if req.status == 'new' %}selected{% endif %}>Новая</option>
+            <option value="assessed" {% if req.status == 'assessed' %}selected{% endif %}>Оценена</option>
+            <option value="scheduled" {% if req.status == 'scheduled' %}selected{% endif %}>Запланирована</option>
+            <option value="completed" {% if req.status == 'completed' %}selected{% endif %}>Выполнена</option>
+        </select>
+    </label>
+
+    <div style="display: flex; gap: 1rem;">
+        <button type="submit" class="btn">Сохранить</button>
+        <a href="{{ url_for('employee_requests') }}" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</form>
+
+{% if req.estimated_price %}
+<div class="result-box">
+    <p>Текущая оценка: <strong>{{ req.estimated_price }} ₽</strong>
+    {% if req.weight_kg %}(за {{ req.weight_kg }} кг){% endif %}
+    </p>
+</div>
+{% endif %}
+{% endblock %}

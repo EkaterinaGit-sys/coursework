@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Заявка на вывоз</h2>
+<form method="POST" class="form">
+    {{ form.hidden_tag() }}
+
+    <label class="{{ 'field-with-error' if form.appliance_type.errors else '' }}">
+        {{ form.appliance_type.label }}
+        {{ form.appliance_type(id="appliance_type") }}
+        {% for error in form.appliance_type.errors %}
+            <span class="error-msg">{{ error }}</span>
+        {% endfor %}
+    </label>
+
+    <label class="{{ 'field-with-error' if form.address.errors else '' }}">
+        {{ form.address.label }}
+        {{ form.address(maxlength="40") }}
+        <span class="hint-small">Не более 40 символов. Пример: г. Москва, ул. Ленина, д. 1</span>
+        {% for error in form.address.errors %}
+            <span class="error-msg">{{ error }}</span>
+        {% endfor %}
+    </label>
+
+    <label class="{{ 'field-with-error' if form.preferred_date.errors else '' }}">
+        {{ form.preferred_date.label }}
+        {{ form.preferred_date(id="preferred_date") }}
+        <span class="hint-small">Выберите дату из календаря (не ранее сегодняшнего дня)</span>
+        {% for error in form.preferred_date.errors %}
+            <span class="error-msg">{{ error }}</span>
+        {% endfor %}
+    </label>
+
+    <label class="{{ 'field-with-error' if form.weight_kg.errors else '' }}">
+        {{ form.weight_kg.label }}
+        {{ form.weight_kg(id="weight_kg") }}
+        <span class="hint-small">От 1 до 1000 кг</span>
+        {% for error in form.weight_kg.errors %}
+            <span class="error-msg">{{ error }}</span>
+        {% endfor %}
+    </label>
+
+    <div class="calc-box">
+        <p>Предварительная стоимость: <strong id="calc_price">0</strong> ₽</p>
+        <p class="hint-small">Тариф: <span id="current_rate">25</span> ₽/кг</p>
+    </div>
+
+    {{ form.submit(class="btn") }}
+</form>
+
+<script>
+    const rates = {{ rates | tojson }};
+    const typeSelect = document.getElementById('appliance_type');
+    const weightInput = document.getElementById('weight_kg');
+    const priceDisplay = document.getElementById('calc_price');
+    const rateDisplay = document.getElementById('current_rate');
+
+    function updatePrice() {
+        const type = typeSelect.value;
+        const weight = parseFloat(weightInput.value) || 0;
+        const rate = rates[type] || 10;
+        rateDisplay.textContent = rate;
+        priceDisplay.textContent = (weight * rate).toFixed(2);
+    }
+    typeSelect.addEventListener('change', updatePrice);
+    weightInput.addEventListener('input', updatePrice);
+    updatePrice();
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Личный кабинет</h2>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <div>
+        <p>ФИО: {{ current_user.get_fullname() or 'Не указано' }}</p>
+        <p>Телефон: {{ current_user.get_phone() or 'Не указано' }}</p>
+    </div>
+    <div>
+        <a href="{{ url_for('change_password') }}" class="btn btn-secondary" style="font-size: 0.9rem;">Сменить пароль</a>
+    </div>
+</div>
+
+<a href="{{ url_for('create_request') }}" class="btn">Новая заявка</a>
+<h3 style="margin-top: 1.5rem;">Мои заявки</h3>
+{% if requests %}
+<table>
+    <tr><th>Тип</th><th>Адрес</th><th>Дата</th><th>Вес (кг)</th><th>Статус</th><th>Оценка (₽)</th></tr>
+    {% for r in requests %}
+    <tr>
+        <td>{{ r.appliance_type }}</td>
+        <td>{{ r.get_address() }}</td>
+        <td>{{ r.preferred_date }}</td>
+        <td>{{ r.weight_kg or '—' }}</td>
+        <td>{{ r.status }}</td>
+        <td>{{ r.estimated_price or '—' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="empty-message">Заявок ещё нет. <a href="{{ url_for('create_request') }}">Создать первую</a>.</p>
+{% endif %}
+{% endblock %}

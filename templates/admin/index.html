@@ -1,0 +1,29 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<div class="container" style="margin-top: 30px;">
+    <h1>Панель управления</h1>
+    <p class="lead">Добро пожаловать в административную панель системы утилизации.</p>
+
+    <div class="row" style="margin-top: 30px;">
+        <div class="col-md-4">
+            <div style="background: #0d6efd; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3>Пользователи</h3>
+                <h2>{{ users_count }}</h2>
+                <a href="{{ url_for('user.index_view') }}" style="color: white; text-decoration: underline;">Перейти к списку &rarr;</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div style="background: #198754; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3>Заявки</h3>
+                <h2>{{ requests_count }}</h2>
+                <a href="{{ url_for('recyclingrequest.index_view') }}" style="color: white; text-decoration: underline;">Перейти к списку &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <hr style="margin: 40px 0;">
+    
+    <a href="/" class="btn btn-secondary">&larr; Вернуться на сайт</a>
+</div>
+{% endblock %}
